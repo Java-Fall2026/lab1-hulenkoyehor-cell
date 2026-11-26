@@ -1,85 +1,78 @@
 package ua;
 
+import ua.fitness.io.MemberLoader;
+import ua.fitness.model.LockerRecord;
 import ua.fitness.model.Member;
-import ua.fitness.model.Trainer;
 import ua.fitness.model.MembershipPass;
-import ua.fitness.model.WorkoutSession;
-import ua.fitness.util.FitnessUtils;
+import ua.fitness.model.Trainer;
+import ua.fitness.repository.DuplicateIdentityException;
+import ua.fitness.repository.GenericRepository;
 
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Path;
 import java.time.LocalDate;
+import java.util.List;
 
 public class Main {
 
     public static void main(String[] args) {
-        System.setOut(new java.io.PrintStream(System.out, true, java.nio.charset.StandardCharsets.UTF_8));
+        System.setOut(new java.io.PrintStream(System.out, true, StandardCharsets.UTF_8));
 
-        System.out.println("=== 1. Створення об'єкта конструктором та фабричним методом ===");
-        Member member = new Member("1234567890", "Єгор Гуленкой", LocalDate.of(2000, 5, 15));
+        System.out.println("=== 1. Три репозиторії різних типів (mutable класи та record) ===");
+        GenericRepository<Member> memberRepo =
+                new GenericRepository<>(Member.class, Member::getTaxId);
+
+        GenericRepository<Trainer> trainerRepo =
+                new GenericRepository<>(Trainer.class, Trainer::getTrainerId);
+
+        GenericRepository<MembershipPass> passRepo =
+                new GenericRepository<>(MembershipPass.class, MembershipPass::getPassCode);
+
+        GenericRepository<LockerRecord> lockerRepo =
+                new GenericRepository<>(LockerRecord.class, LockerRecord::lockerNumber);
+
+        Member sampleMember = new Member("1234567890", "Єгор Гуленкой", LocalDate.of(2000, 5, 15));
         Trainer trainer = new Trainer("TR-01", "Олександр Власенко", "yoga");
-        
         MembershipPass pass = MembershipPass.of(
-            "PASS-100", member, "premium",
-            LocalDate.now().minusDays(5), LocalDate.now().plusDays(25), 1500.0
+                "PASS-100", sampleMember, "premium",
+                LocalDate.now().minusDays(5), LocalDate.now().plusDays(25), 1500.0
         );
-        WorkoutSession session = WorkoutSession.of(trainer, pass, LocalDate.now(), 60);
+        LockerRecord locker = new LockerRecord("L-12", "Чоловіча роздягальня");
 
-        System.out.println("Член клубу: " + member);
-        System.out.println("Абонемент: " + pass);
+        trainerRepo.add(trainer);
+        passRepo.add(pass);
+        lockerRepo.add(locker);
 
-        System.out.println("\n=== 2. Нормалізація в дії ===");
-        System.out.println("Введено 'yoga' -> Отримано спеціальність: " + trainer.getSpecialty());
-        System.out.println("Введено 'premium' -> Отримано тип абонемента: " + pass.getType());
+        System.out.println("Пошук існуючого тренера (TR-01): " + trainerRepo.findByIdentity("TR-01"));
+        System.out.println("Пошук відсутнього тренера (TR-99): " + trainerRepo.findByIdentity("TR-99"));
+        System.out.println("Пошук шафки (record L-12): " + lockerRepo.findByIdentity("L-12"));
 
-        System.out.println("\n=== 3. Три різні порушення правил валідації (try/catch) ===");
+        System.out.println("\n=== 2. Наповнення репозиторію клієнтів із CSV-файла ===");
+        List<Member> loadedMembers = MemberLoader.loadMembers(Path.of("data/members.csv"));
+        for (Member m : loadedMembers) {
+            boolean added = memberRepo.addIfAbsent(m);
+            if (!added) {
+                System.out.println("Пропущено дублікат із CSV-файла: taxId=" + m.getTaxId());
+            }
+        }
+        System.out.println("Усього унікальних клієнтів після імпорту CSV: " + memberRepo.size());
+
+        System.out.println("\n=== 3. Порівняння add() та addIfAbsent() при дублікаті ===");
+        memberRepo.addIfAbsent(sampleMember);
+        Member duplicateMember = new Member("1234567890", "Дублікат Клієнта", LocalDate.of(1998, 3, 10));
+
+        boolean addedResult = memberRepo.addIfAbsent(duplicateMember);
+        System.out.println("addIfAbsent повернув: " + addedResult + " (розмір репозиторію: " + memberRepo.size() + ")");
+
         try {
-            new Member("999", "Іван", LocalDate.now().minusYears(10));
-        } catch (IllegalArgumentException e) {
-            System.out.println("Помилка 1 (Вік < 16): " + e.getMessage());
+            memberRepo.add(duplicateMember);
+        } catch (DuplicateIdentityException e) {
+            System.out.println("add() кинув виключення: " + e.getMessage());
         }
 
-        try {
-            WorkoutSession.of(trainer, pass, LocalDate.now(), 200);
-        } catch (IllegalArgumentException e) {
-            System.out.println("Помилка 2 (Тривалість > 180): " + e.getMessage());
-        }
-
-        try {
-            new Trainer("TR-02", "  ", "GYM");
-        } catch (IllegalArgumentException e) {
-            System.out.println("Помилка 3 (Порожнє ім'я): " + e.getMessage());
-        }
-
-        System.out.println("\n=== 4. Спроба зіпсувати коректний об'єкт сеттером ===");
-        try {
-            pass.setPrice(-500.0);
-        } catch (IllegalArgumentException e) {
-            System.out.println("Невдала зміна ціни: " + e.getMessage());
-            System.out.println("Ціна залишилася: " + pass.getPrice());
-        }
-
-        System.out.println("\n=== 5. Порівняння об'єктів (==, equals, hashCode) ===");
-        Member memberSameKey = new Member("1234567890", "Інше Ім'я", LocalDate.of(1995, 1, 1));
-        Member memberDiffKey = new Member("0000000000", "Єгор Гуленкой", LocalDate.of(2000, 5, 15));
-
-        System.out.println("member == memberSameKey: " + (member == memberSameKey));
-        System.out.println("member.equals(memberSameKey): " + member.equals(memberSameKey));
-        System.out.println("hashCode однакові: " + (member.hashCode() == memberSameKey.hashCode()));
-        System.out.println("member.equals(memberDiffKey): " + member.equals(memberDiffKey));
-
-        System.out.println("\n=== 6. Виклик обчислювальних методів ===");
-        long days = FitnessUtils.passDurationDays(pass);
-        double dailyPrice = FitnessUtils.pricePerDay(pass);
-        System.out.println("Тривалість абонемента: " + days + " днів");
-        System.out.println("Вартість за день: " + String.format("%.2f грн", dailyPrice));
-
-        System.out.println("\n=== 7. Вивід усіх сутностей варіанта через toString() ===");
-        System.out.println(member);
-        System.out.println(trainer);
-        System.out.println(pass);
-        System.out.println(session);
-
-        System.out.println("\n=== 8. Закоментований код з помилкою компіляції ===");
-        // ValidationHelper.requireNotBlank("test", "field"); 
-        // MembershipPass badPass = new MembershipPass(...);
+        System.out.println("\n=== 4. Видалення наявного та відсутнього елемента ===");
+        System.out.println("Видалення наявного (1234567890): " + memberRepo.removeByIdentity("1234567890"));
+        System.out.println("Видалення відсутнього (0000000000): " + memberRepo.removeByIdentity("0000000000"));
+        System.out.println("Поточний розмір memberRepo: " + memberRepo.size());
     }
 }

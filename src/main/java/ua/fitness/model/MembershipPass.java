@@ -5,7 +5,7 @@ import ua.fitness.util.FitnessUtils;
 import java.time.LocalDate;
 import java.util.Objects;
 
-public class MembershipPass extends BaseEntity {
+public class MembershipPass extends BaseEntity implements Comparable<MembershipPass> {
     private final String passCode;
     private final Member member;
     private String type;
@@ -45,6 +45,12 @@ public class MembershipPass extends BaseEntity {
     public final void setPrice(double price) {
         FitnessUtils.validatePositive(price, "price");
         this.price = price;
+    }
+
+    @Override
+    public int compareTo(MembershipPass other) {
+        Objects.requireNonNull(other, "Cannot compare MembershipPass to null");
+        return this.passCode.compareTo(other.passCode);
     }
 
     @Override

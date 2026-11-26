@@ -5,7 +5,7 @@ import ua.fitness.util.FitnessUtils;
 import java.time.LocalDate;
 import java.util.Objects;
 
-public class Member extends BaseEntity {
+public class Member extends BaseEntity implements Comparable<Member> {
     private final String taxId;
     private String fullName;
     private final LocalDate birthDate;
@@ -28,6 +28,12 @@ public class Member extends BaseEntity {
     }
 
     public LocalDate getBirthDate() { return birthDate; }
+
+    @Override
+    public int compareTo(Member other) {
+        Objects.requireNonNull(other, "Cannot compare Member to null");
+        return this.taxId.compareTo(other.taxId);
+    }
 
     @Override
     public boolean equals(Object o) {

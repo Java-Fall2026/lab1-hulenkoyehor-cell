@@ -1,10 +1,6 @@
-build/
 .gradle/
-out/
-bin/
-*.class
-
+build/
 .idea/
 *.iml
-.vscode/
-.DS_Store
+out/
+data/*_exported.*

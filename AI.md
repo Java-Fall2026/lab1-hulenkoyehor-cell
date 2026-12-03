@@ -9,14 +9,24 @@
 Як виправити я┐╜ та знаки питання (????) у консолі Windows при запуску Java  проєкту через Gradle?
 В мене PowerShell у VS Code виводить ???? замість українських літер під час gradlew run.
 Як налаштувати UTF-8 для System.out у Java  та build.gradle
+Налаштуй build.gradle для роботи з JSON/YAML (Jackson) та Jakarta Bean Validation на Java 21
+Створи власну анотацію @ValidPassDates для перевірки дат і додай стандартні анотації валідації до моделей Member та MembershipPass
 **Що AI зробив неправильно або не так, як вимагає завдання, і як ви це помітили:**
 Застарілі підходи до кодування у Java: ШІ спочатку радив лише стандартне -Dfile.encoding=UTF-8 в gradle.properties. У Java  це більше не регулює потік виводу консолі, через що Java сама замінювала кирилицю на знаки ???? перед відправкою в термінал.
 
 Синтаксичне задвоєння коду: При спробі додати виправлення кодування у Main.java ШІ згенерував код із дубльованим заголовком public static void main(...), що призвело до помилки компіляції.
+
+Неправильна сигнатура методу repository.add(item) у DataLoader: ШІ припустив, що метод add() у GenericRepository повертає boolean (false при дублікаті), хоча насправді він має тип void і кидає виключення. Як помітили: під час компіляції .\gradlew.bat compileJava виникла помилка incompatible types: void cannot be converted to boolean. Виправлення: обгорнули виклик repository.add(item) у блок try-catch (RuntimeException) для коректного перехоплення дублікатів.
+
+Неіснуючий метод getAll() у Main.java: ШІ згенерував getAll() замість реального findAll(). Помітили через помилку компілятора cannot find symbol та замінили назву методу.
 **Що виправили самостійно і чому:**
 Явне перевизначення кодування потоку виводу: Додав у код Main.java примусову ініціалізацію System.setOut(new PrintStream(System.out, true, StandardCharsets.UTF_8)), щоб гарантувати вивід у UTF-8 незалежно від налаштувань ОС.
 
 Очищення кешу Gradle: Виконав gradlew --stop та gradlew clean, щоб видалити старі .class файли, скомпільовані зі зіпсованими байтами.
+
+Адаптація викликів репозиторію у DataLoader та Main: змінили перевірку поверненого boolean у repository.add() на обробку виключення через try-catch і замінили неіснуючий метод getAll() на findAll(), щоб узгодити новий код із реальним API класу GenericRepository.
+
+
 ## Якщо ви не користувалися AI
 
 Покажіть AI одне своє рішення (клас, валідацію, `equals`) і попросіть оцінити.

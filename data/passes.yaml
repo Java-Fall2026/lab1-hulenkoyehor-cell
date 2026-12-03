@@ -1,0 +1,144 @@
+- passCode: "PASS-101"
+  member:
+    taxId: "1000000001"
+    fullName: "Олена Коваленко"
+    birthDate: "1995-03-12"
+  type: "STANDARD"
+  startDate: "2026-01-10"
+  endDate: "2026-04-10"
+  price: 1500.0
+- passCode: "PASS-102"
+  member:
+    taxId: "1000000002"
+    fullName: "Єгор Гуленкой"
+    birthDate: "2001-07-19"
+  type: "VIP"
+  startDate: "2026-02-01"
+  endDate: "2026-08-01"
+  price: 4200.0
+- passCode: "PASS-103"
+  member:
+    taxId: "1000000003"
+    fullName: "Андрій Мельник"
+    birthDate: "1988-11-05"
+  type: "PREMIUM"
+  startDate: "2026-03-01"
+  endDate: "2026-06-01"
+  price: 2800.0
+- passCode: "PASS-104"
+  member:
+    taxId: "1000000004"
+    fullName: "Ірина Бондаренко"
+    birthDate: "1997-04-22"
+  type: "ULTRA_MEGA"
+  startDate: "2026-03-15"
+  endDate: "2026-06-15"
+  price: 2500.0
+- passCode: "PASS-105"
+  member:
+    taxId: "1000000005"
+    fullName: "Максим Ткаченко"
+    birthDate: "1992-09-30"
+  type: "STANDARD"
+  startDate: "2026-04-01"
+  endDate: "2026-07-01"
+  price: 1550.0
+- passCode: "PASS-106"
+  member:
+    taxId: "1000000007"
+    fullName: "Наталія Кравчук"
+    birthDate: "1994-06-18"
+  type: "PREMIUM"
+  startDate: "2026-04-10"
+  endDate: "2026-07-10"
+  price: 2900.0
+- passCode: "PASS-107"
+  member:
+    taxId: "1000000008"
+    fullName: "Дмитро Савченко"
+    birthDate: "1985-12-01"
+  type: "VIP"
+  startDate: "2026-05-01"
+  endDate: "2026-11-01"
+  price: 4500.0
+- passCode: "PASS-108"
+  member:
+    taxId: "1000000009"
+    fullName: "Софія Мороз"
+    birthDate: "2002-08-25"
+  type: "STANDARD"
+  startDate: "2026-05-15"
+  endDate: "2026-08-15"
+  price: 1600.0
+- passCode: "PASS-109"
+  member:
+    taxId: "1000000010"
+    fullName: "Артем Лисенко"
+    birthDate: "1991-05-09"
+  type: "STANDARD"
+  startDate: "2026-06-01"
+  endDate: "2026-09-01"
+  price: -250.0
+- passCode: "PASS-110"
+  member:
+    taxId: "1000000012"
+    fullName: "Вікторія Павленко"
+    birthDate: "1996-10-14"
+  type: "PREMIUM"
+  startDate: "2026-06-15"
+  endDate: "2026-09-15"
+  price: 2950.0
+- passCode: "PASS-111"
+  member:
+    taxId: "1000000013"
+    fullName: "Богдан Шевченко"
+    birthDate: "1989-03-27"
+  type: "VIP"
+  startDate: "2026-07-01"
+  endDate: "2027-01-01"
+  price: 4600.0
+- passCode: "PASS-112"
+  member:
+    taxId: "1000000014"
+    fullName: "Юлія Захарченко"
+    birthDate: "2000-11-11"
+  type: "STANDARD"
+  startDate: "2026-07-10"
+  endDate: "2026-10-10"
+  price: 1650.0
+- passCode: "PASS-113"
+  member:
+    taxId: "1000000001"
+    fullName: "Олена Коваленко"
+    birthDate: "1995-03-12"
+  type: "PREMIUM"
+  startDate: "2026-09-01"
+  endDate: "2026-08-01"
+  price: 2700.0
+- passCode: "PASS-114"
+  member:
+    taxId: "1000000002"
+    fullName: "Єгор Гуленкой"
+    birthDate: "2001-07-19"
+  type: "STANDARD"
+  startDate: "2026-09-15"
+  endDate: "2026-12-15"
+  price: 1700.0
+- passCode: "PASS-115"
+  member:
+    taxId: "1000000003"
+    fullName: "Андрій Мельник"
+    birthDate: "1988-11-05"
+  type: "VIP"
+  startDate: "2026-10-01"
+  endDate: "2027-04-01"
+  price: 4800.0
+- passCode: "PASS-101"
+  member:
+    taxId: "1000000001"
+    fullName: "Олена Коваленко"
+    birthDate: "1995-03-12"
+  type: "STANDARD"
+  startDate: "2026-01-10"
+  endDate: "2026-04-10"
+  price: 1500.0
